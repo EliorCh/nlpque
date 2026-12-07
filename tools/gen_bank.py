@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Generate bank.js for nlpque. Every number in a solution is computed here."""
 import json, math, re
+
+REL = re.compile(r"=|<|>|\\le\b|\\ge\b|\\leq|\\geq|\\approx|\\neq|\\Longrightarrow|\\Rightarrow")
+BIG = re.compile(r"\\frac|\\sum|\\prod|\\sqrt")
+ASSIGN = re.compile(r"^\s*[\\A-Za-z|_^{}0-9]{1,12}\s*(=|<|>|\\approx)\s*[-+]?(\\pm)?[\d.,{}^ ]{1,12}\s*$")
+def isf(t):
+    t = t.replace("&lt;", "<").replace("&gt;", ">")
+    if "\\cdot" not in t and ASSIGN.match(t): return False
+    return bool(REL.search(t)) or (bool(BIG.search(t)) and len(t) > 12)
 from fractions import Fraction as Fr
 from collections import Counter
 
@@ -54,9 +62,9 @@ def med_sol(a, b):
     l = lcs(a, b)
     nd, ni, ns = ops.count('d'), ops.count('i'), ops.count('s')
     return v, (f'<p><b>תשובה: {v}</b></p><p><b>בדיקה מהירה:</b> כשהחלפה עולה 2, $\\text{{MED}}=M+N-2\\cdot\\text{{LCS}}$. '
-               f'תת-הסדרה המשותפת הארוכה ביותר היא {L(" ".join(l))} ({len(l)} אותיות), ולכן {L(f"{len(a)} + {len(b)} − 2·{len(l)} = {v}")}.</p>'
+               f'תת-הסדרה המשותפת הארוכה ביותר היא {L(" ".join(l))}, באורך {len(l)}, ולכן:</p>$${len(a)}+{len(b)}-2\\cdot{len(l)}={v}$$'
                f'<p><b>הטבלה המלאה</b> (המילה {L(a)} מלמטה למעלה, {L(b)} משמאל לימין). המסלול שנמצא במעקב לאחור מסומן בירוק, והיישור מתחת:</p>{tab}'
-               f'<p>במסלול: {ns} החלפות (2 כל אחת), {nd} מחיקות ו-{ni} הכנסות: {L(f"{ns}·2 + {nd} + {ni} = {2*ns+nd+ni}")}.</p>' + link("med.html", "מחשבון מרחק העריכה"))
+               f'<p>במסלול יש {ns} החלפות (2 כל אחת), {nd} מחיקות ו-{ni} הכנסות. בדיקה:</p>$${ns}\\cdot2+{nd}+{ni}={2*ns+nd+ni}$$' + link("med.html", "מחשבון מרחק העריכה"))
 
 # ---------- bigram ----------
 def toks(t): return re.findall(r"[a-z0-9']+|</?s>", t.lower().replace("’", "'"))
@@ -304,7 +312,7 @@ var(num=nn(), topic="nb", type="tf", title="Naive Bayes",
 
 # --- vectors & evaluation
 var(num=nn(), topic="vectors", type="open", title="חישוב TF-IDF",
-    q='<p>באוסף של 10,000 מסמכים, המילה <bdi dir="ltr">neural</bdi> מופיעה ב-100 מסמכים. במסמך d היא מופיעה 9 פעמים. חשבו TF-IDF עם $TF=\\log_{10}(\\text{count}+1)$ ו-$IDF=\\log_{10}(N/DF)$. ומה ה-TF-IDF של <bdi dir="ltr">the</bdi> שמופיעה בכל המסמכים, 40 פעמים ב-d?</p>', hints=["$\\log_{10}10=1$, $\\log_{10}100=2$"],
+    q='<p>באוסף של 10,000 מסמכים, המילה <bdi dir="ltr">neural</bdi> מופיעה ב-100 מסמכים. במסמך d היא מופיעה 9 פעמים. חשבו TF-IDF עם $TF=\\log_{10}(\\text{count}+1)$ ועם $IDF=\\log_{10}(N/DF)$. ומה ה-TF-IDF של <bdi dir="ltr">the</bdi> שמופיעה בכל המסמכים, 40 פעמים ב-d?</p>', hints=["$\\log_{10}10=1$, $\\log_{10}100=2$"],
     sol='$$\\text{neural: }\\log(9+1)\\cdot\\log\\frac{10{,}000}{100}=1\\cdot2=2\\qquad\\text{the: }\\log41\\cdot\\log1=1.61\\cdot0=0$$' + link("vectors.html#tfidf"))
 var(num=nn(), topic="vectors", type="open", title="confusion לשתי מחלקות",
     q='<p>מסנן ספאם: מתוך 50 מיילי ספאם, 40 זוהו כספאם ו-10 כרגילים. מתוך 950 מיילים רגילים, 5 זוהו כספאם. חשבו accuracy, ו-precision, recall ו-F1 של המחלקה spam.</p>', hints=["TP = ספאם שזוהה כספאם. FP = רגיל שזוהה כספאם."],
@@ -443,9 +451,11 @@ def walk(o, f):
     if isinstance(o, str): return f(o)
     return o
 ex = []
+def splitq(t): return re.sub(r"\$\$(.+?)\$\$", lambda mm: mm.group(0) if "\\begin" in mm.group(1) else "".join("$$" + x.strip() + "$$" for x in mm.group(1).split("\\qquad") if x.strip()), t, flags=re.S)
+bank["questions"] = walk(bank["questions"], splitq)
 def col(t):
     for m in DISP.finditer(t): ex.append([m.group(1), True])
-    for m in INL.finditer(DISP.sub("", t)): ex.append([m.group(1), False])
+    for m in INL.finditer(DISP.sub("", t)): ex.append([m.group(1), isf(m.group(1))])
     return t
 walk(bank, col)
 K = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
@@ -459,7 +469,7 @@ if r.returncode: print(r.stderr); raise SystemExit(1)
 R = json.load(open("/tmp/kq_out.json"))
 def rend(t):
     t = DISP.sub(lambda m: '<div class="fx math">' + R[K([m.group(1), True])] + "</div>", t)
-    t = INL.sub(lambda m: '<span class="ltr math">' + R[K([m.group(1), False])] + "</span>", t)
+    t = re.compile(INL.pattern + r"([.,;:](?![\d]))?").sub(lambda m: ('<span class="mblk">' + R[K([m.group(1), True])] + "</span>" if isf(m.group(1)) else '<span class="ltr math">' + R[K([m.group(1), False])] + "</span>" + (m.group(2) or "")), t)
     t = wb.process_main(t); t = wb.wrap_numpct(t); t = wb.split_colons(t); t = wb.balance_parens(t); t = wb.flatten_nested(t)
     return t
 bank["questions"] = walk(bank["questions"], rend)
