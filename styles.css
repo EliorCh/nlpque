@@ -154,7 +154,7 @@ table.dp td.fin{background:var(--good);color:#fff;font-weight:800}
 .multi-note{font-size:14px;color:var(--muted);margin:-4px 0 6px}
 .small{font-size:14px;color:var(--muted)}
 /* every formula on its own line, centered */
-.mblk{display:block;font-size:1.08rem;direction:ltr;unicode-bidi:isolate;text-align:center;margin:.45em 0;overflow-x:auto;overflow-y:hidden}
+.mblk{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;background:var(--formula-bg);border:1px solid var(--formula-edge);border-radius:10px;padding:6px 12px;margin:10px 0;overflow-x:auto;overflow-y:hidden}
 .mblk .katex-display{margin:0}
 .calc{width:fit-content;max-width:100%;margin-inline:auto;box-sizing:border-box}
-td .mblk,th .mblk{margin:.15em 0}
+td .mblk,th .mblk{margin:.15em 0;background:none;border:0;padding:2px 0}
