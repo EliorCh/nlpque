@@ -88,8 +88,8 @@ add(exam=E1, num="1", topic="text", points=16, type="tf", title="חוק Zipf",
            ("בקורפוס גדול מספיק frequency·rank הוא בערך קבוע $A$, ו-$A$ אוניברסלי (דומה בכל השפות).", True, "זה חוק Zipf עם $k=1$, שמתקיים בכל השפות הטבעיות."),
            ("בקורפוס גדול מספיק frequency·rank הוא בערך קבוע $A$, ו-$A$ משתנה בין שפה לשפה.", False, "סותר את הטענה הקודמת: לפי ההרצאה הקבוע אוניברסלי."),
            ("המילה בדרגה $N$ מופיעה פי 8.6 יותר מהמילה בדרגה $3N$.", False, "$f(N)/f(3N)=\\frac{a/N}{a/(3N)}=3$. פי 3. (8.6 הוא בערך הקבוע $f\\cdot r$ עצמו בטבלה.)"),
-           ("לגרף frequency מול rank יש צורה $f(x)=ax^{-k}$ כאשר $k$ משתנה בין שפה לשפה.", False, "בשפה טבעית $k=1$."),
-           ("אחרי log-log scale, frequency·rank הופך לקבוע לכל $k$ ב-$f(x)=ax^{-k}$.", False, "המכפלה קבועה רק כש-$k=1$, וזה בלי קשר ל-log. log-log רק הופך את העקומה לקו ישר עם שיפוע $-k$.")],
+           ("לגרף frequency מול rank יש צורה של חוק חזקה, כאשר $k$ משתנה בין שפה לשפה: $$f(x)=ax^{-k}$$", False, "בשפה טבעית $k=1$."),
+           ("אחרי log-log scale, frequency·rank הופך לקבוע לכל $k$ בחוק: $$f(x)=ax^{-k}$$", False, "המכפלה קבועה רק כש-$k=1$, וזה בלי קשר ל-log. log-log רק הופך את העקומה לקו ישר עם שיפוע $-k$.")],
     sol=link("text.html#zipf", "פרק 2, חוק Zipf"))
 for k, (a, b) in enumerate([("book", "back"), ("faculty", "facility"), ("innovation", "notation"), ("comparison", "comprehension")]):
     v, s = med_sol(a, b)
@@ -419,6 +419,35 @@ TOPICS = [("intro", "מבוא ויסודות הסתברות", 1, "intro.html"), 
           ("neural", "מודלי שפה מבוססי רשתות", 10, "neural.html")]
 EXAMS = [("26A", "תשפ״ו (29.12.2025)"), ("25A", "תשפ״ה (7.1.2025)"), ("VAR", "שאלות נוספות בסגנון הבוחן")]
 LET = "אבגדהוזח"
+# what to study for each question: (page#anchor, section name, what you need from it)
+MEDL = [("med.html#dp", "פרק 3, חישוב בתכנות דינמי", "למלא טבלת מרחק עריכה: אתחול, נוסחת הנסיגה עם מחיר החלפה 2"),
+        ("med.html#trick", "פרק 3, קיצור דרך", "לבדוק את התוצאה עם M + N − 2·LCS")]
+LEARN = {
+ "25A-1": [("text.html#zipf", "פרק 2, חוק Zipf", "הצורה f(r) = a/r, ש-k = 1 בכל השפות, ומה קורה ליחס בין שתי דרגות")],
+ "25A-2": MEDL, "26A-2": MEDL,
+ "25A-3": [("ngram.html#ngrams", "פרק 4, הסתברויות מספירות", "לחשב P(w₂|w₁) = C(w₁w₂)/C(w₁)"), ("ngram.html#chain", "פרק 4, כלל השרשרת", "להכפיל את הגורמים לפי הנחת מרקוב")],
+ "25A-4": [("vectors.html#tfidf", "פרק 6, TF-IDF", "מה מודדים TF ו-IDF, ולמה IDF של מילה שמופיעה בכל המסמכים הוא 0")],
+ "25A-5": [("nb.html#nb", "פרק 5, הגזירה", "את ההנחה של אי-תלות בין המילים"), ("nb.html#naive", "פרק 5, לא כל כך נאיבי", "דוגמאות שבהן הקשר בין מילים הופך את המשמעות")],
+ "26A-4": [("nb.html#nb", "פרק 5, הגזירה", "את ההנחה של אי-תלות בין המילים"), ("nb.html#naive", "פרק 5, לא כל כך נאיבי", "דוגמאות שבהן הקשר בין מילים הופך את המשמעות")],
+ "25A-6": [("vectors.html#eval", "פרק 6, הערכת מסווג", "precision מחלקים בסכום העמודה, recall בסכום השורה, accuracy באלכסון")],
+ "25A-7": [("pos.html#hmm", "פרק 7, Hidden Markov Model", "את שלושת סוגי ההסתברויות: התחלה π, מעבר a, פליטה b")],
+ "25A-8": [("vectors.html#sim", "פרק 6, דמיון בין וקטורים", "למה קוסינוס = מכפלה פנימית של וקטורים מנורמלים, ולמה מכפלה רגילה לא מספיקה")],
+ "25A-9": [("parsing.html#parsing", "פרק 9, ניתוח תחבירי", "לקרוא עץ: תגיות חלקי דיבר ומרכיבים"), ("parsing.html#ambig", "פרק 9, עמימות תחבירית", "איך הזזת צירוף משנה את המקום שאליו הוא מחובר בעץ")],
+ "25A-10א": [("neural.html#ce", "פרק 10, cross-entropy", "שמהסכום נשאר רק האיבר של המחלקה הנכונה")],
+ "25A-10ב": [("neural.html#ffnn", "פרק 10, מודל feed-forward", "למה embeddings מכלילים לרצפים שלא נראו, ולמה אין אפסים")],
+ "26A-1": [("text.html#bpe", "פרק 2, BPE", "את כיוון האלגוריתם (מתווים, מיזוג של הנפוץ ביותר) ואת גודל אוצר המילים N + K")],
+ "26A-3": [("ngram.html#chain", "פרק 4, הנחת מרקוב", "מה בדיוק מחשבים unigram, bigram ו-trigram"), ("ngram.html#unk", "פרק 4, n-grams שלא נראו", "מתי החלקה חשובה, ומה קורה ל-trigram כשההקשר לא נראה")],
+ "26A-5": [("nb.html#challenges", "פרק 5, אתגרים", "domain shift, ולמה אורך הטקסט לא משנה את ההסתברויות"), ("vectors.html#tdm", "פרק 6, מטריצת term-document", "מה אורך וקטור של מסמך"), ("vectors.html#tfidf", "פרק 6, TF-IDF", "מה IDF מוסיף, ומה הייצוג לא שומר (סדר)")],
+ "26A-6": [("semantics.html#cooc", "פרק 8, מטריצת word-word", "איך נבנים וקטורים מספירות"), ("semantics.html#w2v", "פרק 8, word2vec", "שהווקטורים נלמדים ממשימת חיזוי, בלי מטריצת ספירות")],
+ "26A-7": [("semantics.html#w2v", "פרק 8, word2vec", "שדמיון נובע מהקשרים דומים, לא מהופעה משותפת")],
+ "26A-8": [("parsing.html#cky", "פרק 9, אלגוריתם CKY", "כיוון הבנייה, הדרישה ל-CNF, ומה CKY לא יודע להכריע")],
+ "26A-9": [("neural.html#ffnn", "פרק 10, מודל feed-forward", "מה באמת נותן את ההכללה: ייצוגים קרובים למילים דומות")],
+ "26A-10": [("neural.html#temp", "פרק 10, softmax עם טמפרטורה", "לחלק את הווקטור ב-θ לפני softmax, ומה זה עושה להתפלגות")],
+}
+LEARN_TOPIC = {"text": [("text.html", "פרק 2", "טקסט, טוקנים וחוקי השפה")], "med": MEDL,
+ "ngram": [("ngram.html", "פרק 4", "מודלי n-gram")], "nb": [("nb.html", "פרק 5", "Naive Bayes")], "vectors": [("vectors.html", "פרק 6", "ייצוג מסמכים והערכה")],
+ "pos": [("pos.html", "פרק 7", "HMM ו-Viterbi")], "semantics": [("semantics.html", "פרק 8", "סמנטיקה וקטורית")], "parsing": [("parsing.html", "פרק 9", "ניתוח תחבירי")],
+ "neural": [("neural.html", "פרק 10", "מודלי שפה מבוססי רשתות")]}
 out = []
 for q in Q:
     d = dict(id=f"{q['exam']}-{q['num']}", exam=q['exam'], num=q['num'], label=f"שאלה {q['num']}", topic=q['topic'], title=q['title'], type=q['type'])
@@ -436,7 +465,13 @@ for q in Q:
             d['parts'] = [dict(label=p['label'], q=p['q'], hints=[dict(label="רמז", html=f"<p>{h}</p>") for h in p.get('hints', [])], sol=p['sol']) for p in q['parts']]
         else:
             d['parts'] = [dict(q=q['q'], hints=hints, sol=q['sol'])]
+    lk = LEARN.get(d['id']) or LEARN.get(d['id'][:-1]) or LEARN_TOPIC.get(q['topic'])
+    if lk:
+        d['learn'] = lk
+        lh = dict(label="מה צריך ללמוד", html="<p>כדי לפתור את השאלה צריך:</p><ul>" + "".join(f'<li>{t} <a href="../nlpsum/{a}" target="_blank">({sec} ↗)</a></li>' for a, sec, t in lk) + "</ul>")
+        d['parts'][0]['hints'] = d['parts'][0]['hints'] + [lh]
     out.append(d)
+json.dump(out, open("/home/claude/build/bank_raw.json", "w"), ensure_ascii=False)
 bank = dict(exams=[dict(code=c, label=l, n=sum(1 for x in out if x['exam'] == c)) for c, l in EXAMS],
             topics=[dict(key=k, label=l, ch=c, sum=f) for k, l, c, f in TOPICS], questions=out)
 # ---- KaTeX at build time + bidi isolation, then bank.js ----
